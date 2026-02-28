@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Meeting Summarizer</title>
+    <!-- Use Inter font for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Include Marked.js to parse markdown text returned by the server -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Meeting <span class="gradient-text">Summarizer</span></h1>
+            <p>Paste your meeting notes below and let AI extract key insights.</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Input Area -->
+            <section class="input-section glass-panel">
+                <form id="summarize-form" enctype="multipart/form-data">
+                    <div class="file-upload-wrapper">
+                        <label for="file-upload" class="file-upload-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Attach Documents or Audio</span>
+                            <span class="file-formats-hint">(PDF, Word, TXT, MP3, etc)</span>
+                        </label>
+                        <input type="file" id="file-upload" class="sr-only" multiple
+                            accept=".pdf,.doc,.docx,.txt,.rtf,.mp3,.wav,.m4a">
+                        <div id="file-preview-container" class="file-preview-container hidden"></div>
+                    </div>
+
+                    <label for="meeting-notes" class="sr-only">Meeting Notes</label>
+                    <textarea id="meeting-notes"
+                        placeholder="Paste meeting notes here... (e.g. Attendees, Topics discussed, Action items) or attach a file above to summarize."></textarea>
+
+                    <button type="submit" class="submit-btn" id="submit-btn" disabled>
+                        <span class="btn-text">Generate Summary</span>
+                        <div class="loader hidden" id="spinner"></div>
+                    </button>
+                </form>
+            </section>
+            <span class="btn-text">Generate Summary</span>
+            <div class="loader hidden" id="spinner"></div>
+            </button>
+            </form>
+            </section>
+
+            <!-- Error Area -->
+            <div id="error-message" class="error-toast hidden"></div>
+
+            <!-- Output Area -->
+            <section id="result-section" class="result-section glass-panel hidden">
+                <div class="result-header">
+                    <h2>Summary</h2>
+                    <button id="copy-btn" class="icon-btn" title="Copy to clipboard">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <!-- The markdown HTML will be rendered inside this div -->
+                <div id="summary-content" class="markdown-body"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
