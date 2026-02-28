@@ -7,6 +7,7 @@ This is an AI agent built using Python, Flask, and the Google GenAI SDK (Gemini 
 - **RESTful API**: Flask backend handles communication with the Gemini API.
 - **Markdown Support**: Generated summaries are formatted and rendered beautifully as markdown (via `marked.js`).
 - **Copy to Clipboard**: Easily copy the generated Markdown directly from the UI.
+<img width="1919" height="1023" alt="image" src="https://github.com/user-attachments/assets/0ef7fd63-d037-4576-8a61-e78efb07412b" />
 
 ## Prerequisites
 
