@@ -4,7 +4,9 @@ import uuid
 from werkzeug.utils import secure_filename
 from meeting_summarizer import summarize_meeting
 
-app = Flask(__name__)
+# Get absolute path for the directory where app.py is located
+base_dir = os.path.dirname(os.path.abspath(__name__))
+app = Flask(__name__, template_folder=os.path.join(base_dir, 'templates'), static_folder=os.path.join(base_dir, 'static'))
 
 # Configure a temporary upload folder
 UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__name__)), 'uploads')
